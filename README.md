@@ -6,6 +6,22 @@
 
 We building solutions for affiliate marketing, and we got an idea for making affiliate marketing possible for AI agents. With redio x402 you can turn **any URL** into a paywalled link using the **x402 protocol**. Built on **Solana + CASH stablecoin** with full **MCP (AI agent)** integration.
 
+```mermaid
+flowchart TD
+A["Affiliate (human or ai)"] -->|uses| B[MCP Tools or REST API]
+A1[User or AI Agent] -->|uses| B1[MCP Tools or REST API]
+B -->|create_paywall| C1["Register Paywall (/register-paywall)"]
+B1 -->|list/get/access_paywall| C2["Paywall API (/paywalls, /go/:id)"]
+C1 --> D[Redio x402 Server]
+C2 --> D
+D -->|returns| E[402 Payment Required]
+E -->|pay in CASH| F[Solana Network]
+F -->|verifies tx| G[On-chain Payment Verification]
+G --> H[Proxy Engine unlocks content]
+H --> I[Creator earns CASH income]
+I --> J[MCP reports back]
+```
+
 ## 💡 How It Works
 
 1. **Register a paywall** → Any URL becomes payment-gated
